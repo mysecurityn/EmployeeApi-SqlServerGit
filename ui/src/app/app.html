@@ -1,0 +1,74 @@
+<header>
+  <div class="wrap brand">
+    <svg viewBox="0 0 32 32" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+      <circle cx="16" cy="10" r="5"/><path d="M6 27a10 10 0 0 1 20 0M5 6a5 5 0 0 0 0 9M27 6a5 5 0 0 1 0 9M1 23q0-5 6-5M31 23q0-5-6-5"/>
+    </svg>
+    شؤون الموظفين
+  </div>
+</header>
+<main class="wrap">
+  <div class="line">
+    <h1>دليل الموظفين</h1>
+    <button type="button" (click)="load()" [disabled]="busy()">↻ تحديث القائمة</button>
+  </div>
+  <div aria-live="polite">
+    @if (error()) { <p class="alert" role="alert">{{ error() }}</p> }
+    @if (message()) { <p class="success">{{ message() }}</p> }
+    @if (busy()) { <p>جارٍ تنفيذ الطلب…</p> }
+  </div>
+  <div class="layout">
+    <section>
+      <h2>{{ editing() === null ? 'إضافة موظف' : 'تعديل الموظف رقم ' + editing() }}</h2>
+      <form [formGroup]="form" (ngSubmit)="save()">
+        <fieldset [disabled]="busy()">
+          <label for="fullname">الاسم الكامل</label>
+          <input id="fullname" formControlName="fullname" maxlength="100" placeholder="الاسم الكامل للموظف" autocomplete="name">
+          @if (form.controls.fullname.touched && form.controls.fullname.invalid) {
+            <small>أدخل اسمًا من حرفين إلى 100 حرف.</small>
+          }
+          <label for="mobile">رقم الجوال</label>
+          <input type="tel" dir="ltr" id="mobile" formControlName="mobile" placeholder="0501234567" autocomplete="tel">
+          @if (form.controls.mobile.touched && form.controls.mobile.invalid) {
+            <small>أدخل 8 إلى 15 رقمًا، ويمكن إضافة + في البداية.</small>
+          }
+          <button class="primary" type="submit">{{ editing() === null ? '+ إضافة موظف' : 'حفظ التعديلات' }}</button>
+          @if (editing() !== null) {
+            <button class="cancel" type="button" (click)="cancel()">إلغاء التعديل</button>
+          }
+        </fieldset>
+      </form>
+    </section>
+    <section>
+      <div class="line tools">
+        <h2>الموظفون <span>{{ employees().length }}</span></h2>
+        <input type="search" aria-label="البحث" placeholder="بحث بالاسم أو الجوال" [value]="search()" (input)="search.set($any($event.target).value)">
+      </div>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>الرقم</th><th>الاسم الكامل</th><th>الجوال</th><th>الإجراءات</th></tr></thead>
+          <tbody>
+            @for (employee of filtered(); track employee.id) {
+              <tr [class.active]="editing() === employee.id">
+                <td>{{ employee.id }}</td>
+                <td>{{ employee.fullname }}</td>
+                <td><bdi dir="ltr">{{ employee.mobile }}</bdi></td>
+                <td class="actions">
+                  <button (click)="edit(employee.id)" [disabled]="busy()">تعديل</button>
+                  <button class="danger" (click)="remove(employee)" [disabled]="busy()">حذف</button>
+                </td>
+              </tr>
+            } @empty {
+              <tr><td colspan="4" class="empty">
+                @if (busy()) { جارٍ التحميل… }
+                @else if (search()) { لا توجد نتائج مطابقة. }
+                @else if (error()) { لا توجد بيانات لعرضها. }
+                @else { أضف أول موظف ليظهر هنا. }
+              </td></tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+  <footer>نسخة تعليمية · تُحفظ البيانات في SQL Server.</footer>
+</main>

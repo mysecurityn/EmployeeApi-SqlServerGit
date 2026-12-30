@@ -1,0 +1,39 @@
+*{box-sizing:border-box}
+body{margin:0;background:#f3f6fa;color:#152f48;font:16px/1.65 Tahoma,Arial,sans-serif}
+.wrap{width:min(1120px,93%);margin:auto}
+header{background:#102e46;color:white}
+.brand,.line{display:flex;align-items:center;gap:14px}
+.brand{height:76px;font-size:20px;font-weight:bold}
+svg{color:#55d7b3}
+.line{justify-content:space-between;flex-wrap:wrap}
+h1{font-size:30px;margin:32px 0}
+h2{font-size:19px;margin:0}
+.layout{display:grid;grid-template-columns:315px minmax(0,1fr);gap:24px;align-items:start}
+section{min-width:0;background:white;border:1px solid #dfe6ee;border-radius:16px;padding:24px;box-shadow:0 5px 14px #0b294005}
+fieldset{margin:0;padding:0;border:0;min-width:0}
+label{display:block;margin:20px 0 6px;font-weight:bold;font-size:14px}
+input,button{font:inherit;padding:9px 13px;border-radius:9px;border:1px solid #cfdae4;background:white;color:inherit}
+input{width:100%;min-width:0}
+button{cursor:pointer;font-weight:bold;font-size:14px;color:#066b60}
+button:hover{background:#edf7f6}
+button:disabled{opacity:.55;cursor:wait}
+:focus-visible{outline:3px solid #23998d;outline-offset:2px}
+.primary,.cancel{width:100%;margin-top:22px}
+.primary{background:#08766a;color:white;border-color:transparent}
+.primary:hover{background:#09574f}
+.cancel{margin-top:8px}
+small,.danger,.alert{color:#a5223b}
+.alert,.success{background:#fff0f1;padding:12px;border-radius:9px}
+.success,span,.active{background:#e1f7f0;color:#085d51}
+span{font-size:14px;border-radius:12px;padding:3px 9px}
+.tools input{max-width:260px;font-size:14px}
+.scroll{overflow:auto;margin-top:22px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:right;padding:13px 9px;border-bottom:1px solid #e7edf3}
+th{background:#f4f7fa;color:#4c6379;white-space:nowrap}
+td:nth-child(2){overflow-wrap:anywhere;min-width:100px}
+.actions{white-space:nowrap}
+.actions button{padding:5px 9px;margin:2px}
+.empty,footer{color:#526980;text-align:center;padding:45px 0}
+footer{font-size:13px;padding:24px 0}
+@media(max-width:850px){.layout{grid-template-columns:minmax(0,1fr)}section{padding:17px}h1{font-size:23px;margin:20px 0}.line{gap:8px}.line>button{padding:7px}}

@@ -1,0 +1,11 @@
+{
+  "profiles": {
+    "EmployeeApi.Api": {
+      "commandName": "Project",
+      "launchBrowser": true,
+      "launchUrl": "api/employees",
+      "applicationUrl": "http://localhost:5050",
+      "environmentVariables": { "ASPNETCORE_ENVIRONMENT": "Development" }
+    }
+  }
+}

@@ -1,0 +1,41 @@
+@url = http://localhost:5050/api/employees
+@id = 0
+
+### Create employee, then set @id to the returned id
+POST {{url}}
+Content-Type: application/json
+
+{
+  "fullname": "Nabeel Ali",
+  "mobile": "0501234567"
+}
+
+### Read all
+GET {{url}}
+
+### Read one
+GET {{url}}/{{id}}
+
+### Update
+PUT {{url}}/{{id}}
+Content-Type: application/json
+
+{
+  "fullname": "Nabeel Omar",
+  "mobile": "+966501234567"
+}
+
+### Invalid input -> 400
+POST {{url}}
+Content-Type: application/json
+
+{
+  "fullname": " ",
+  "mobile": "abc"
+}
+
+### Delete
+DELETE {{url}}/{{id}}
+
+### Missing -> 404
+GET {{url}}/{{id}}

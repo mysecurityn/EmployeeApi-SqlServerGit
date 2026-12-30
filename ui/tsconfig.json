@@ -1,0 +1,9 @@
+{
+  "compilerOptions":{
+    "target":"ES2022","module":"preserve","moduleResolution":"bundler",
+    "strict":true,"skipLibCheck":true,"experimentalDecorators":true,
+    "isolatedModules":true,"types":[],"outDir":"./dist/ts"
+  },
+  "angularCompilerOptions":{"strictTemplates":true,"strictInjectionParameters":true},
+  "files":["src/main.ts"]
+}
